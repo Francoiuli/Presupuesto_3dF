@@ -18,26 +18,26 @@
 function getComparisonIPC(yrA, yrB) {
   if (!yrB || yrB === 'none') {
     const d = DATA[parseInt(yrA)];
-    return { ipc: d?.ipc || 0.30, fuente: yrA === 2027 ? 'REM 30%' : (yrA === 2025 || yrA === 2026 ? 'INDEC 31,5%' : 'INDEC 117,8%') };
+    return { ipc: d?.ipc || 0.22, fuente: Number(yrA) === 2027 ? 'REM 22%' : (Number(yrA) === 2026 ? 'REM 30%' : (Number(yrA) === 2025 ? 'INDEC 31,5%' : 'INDEC 117,8%')) };
   }
   const a = Math.max(Number(yrA), Number(yrB));
   const b = Math.min(Number(yrA), Number(yrB));
   
   // 1 año de diferencia
-  if (a === 2027 && b === 2026) return { ipc: 0.30, fuente: 'REM 30%' };
+  if (a === 2027 && b === 2026) return { ipc: 0.22, fuente: 'REM 22%' };
   // Al comparar Presupuesto 2026 vs Ejecutado 2025, se mide contra la inflación INDEC 2025 (31,5%) que afectó la base
   if (a === 2026 && b === 2025) return { ipc: 0.315, fuente: 'INDEC 31,5%' };
   if (a === 2025 && b === 2024) return { ipc: 0.315, fuente: 'INDEC 31,5%' };
   if (a === 2024 && b === 2023) return { ipc: 1.178, fuente: 'INDEC 117,8%' };
   
   // 2 años acumulados
-  if (a === 2027 && b === 2025) return { ipc: 0.69, fuente: 'Acum. ~69%' };
+  if (a === 2027 && b === 2025) return { ipc: 0.586, fuente: 'Acum. 58,6%' };
   if (a === 2026 && b === 2024) return { ipc: 0.71, fuente: 'Acum. 71,0%' };
   
   // 3 años acumulados
-  if (a === 2027 && b === 2024) return { ipc: 1.222, fuente: 'Acum. ~122%' };
+  if (a === 2027 && b === 2024) return { ipc: 1.086, fuente: 'Acum. 108,6%' };
 
-  return { ipc: 0.30, fuente: 'REM 30%' };
+  return { ipc: 0.22, fuente: 'REM 22%' };
 }
 
 
@@ -2284,7 +2284,7 @@ function printDictamen() {
     const s26 = d26.secretarias.find(s => s.label === s27.label);
     const v26 = s26 ? s26.val : 0;
     const vn = v26 > 0 ? ((s27.val - v26) / v26 * 100).toFixed(1) : '—';
-    const vr = v26 > 0 ? (((1 + (s27.val - v26)/v26) / (1 + 0.303) - 1) * 100).toFixed(1) : '—';
+    const vr = v26 > 0 ? (((1 + (s27.val - v26)/v26) / (1 + 0.22) - 1) * 100).toFixed(1) : '—';
     return `<tr>
       <td style="padding:4px 6px;border:1px solid #ccc">${s27.label}</td>
       <td style="padding:4px 6px;border:1px solid #ccc;text-align:right">$${fmt(v26)} M</td>
@@ -2307,17 +2307,17 @@ function printDictamen() {
     @media print { @page { margin: 1.2cm } }
   </style></head><body>
   <h1>INFORME TÉCNICO DE BLOQUE · PRESUPUESTO 2027</h1>
-  <div class="meta">Municipalidad de Tres de Febrero · Elaboración Opositora HCD · Fecha: ${today} · Deflactado con REM 2026 (30,3%)</div>
+  <div class="meta">Municipalidad de Tres de Febrero · Elaboración Opositora HCD · Fecha: ${today} · Deflactado con REM 2027 (22,0%)</div>
 
   <div class="box">
-    <strong>SÍNTESIS MACRO:</strong> Presupuesto 2027: <strong>$236.336,49 M</strong> vs Presupuesto 2026: <strong>$189.429,89 M</strong> (+24,8% nominal / -4,2% real frente a inflación REM 30,3%).
+    <strong>SÍNTESIS MACRO:</strong> Presupuesto 2027: <strong>$236.336,49 M</strong> vs Presupuesto 2026: <strong>$189.429,89 M</strong> (+24,8% nominal / +2,3% real frente a inflación REM 2027 del 22,0%).
     El 64,2% de los recursos son de origen municipal ($151.653 M) y solo el 0,55% nacional ($1.301 M).
   </div>
 
   <h2>1. ALERTAS POLÍTICAS PARA EL DEBATE EN EL RECINTO</h2>
   <div style="font-size:9pt;line-height:1.5">
     • <strong>Tarifazo Residencial:</strong> La Tasa de Servicios Generales (TSG) sube +45,7% ($54.236 M vs $37.229 M), mientras la Tasa Comercial (TISH) casi se congela con +3,3% ($42.020 M vs $40.659 M).<br>
-    • <strong>Concentración en Centro Cívico:</strong> Se presupuestan $11.330 M para el Centro Cívico Caseros (27% de toda la obra pública comunal), mientras Bacheo cae en términos reales a $8.076 M (-0,8% nom / -23,9% real).<br>
+    • <strong>Concentración en Centro Cívico:</strong> Se presupuestan $11.330 M para el Centro Cívico Caseros (27% de toda la obra pública comunal), mientras Bacheo cae en términos reales a $8.076 M (-0,8% nom / -18,7% real).<br>
     • <strong>Publicidad:</strong> Secretaría General salta +90,2% ($8.574 M) absorbiendo Comunicación y Prensa ($2.700 M).<br>
     • <strong>Dependencia de Caja Previa:</strong> Se usan $22.085 M de saldos de caja/bancos anteriores para balancear el presupuesto.
   </div>
@@ -2329,7 +2329,7 @@ function printDictamen() {
       <th style="text-align:right">Presup. 2026</th>
       <th style="text-align:right">Presup. 2027</th>
       <th style="text-align:right">Var. Nom</th>
-      <th style="text-align:right">Var. Real (REM 30,3%)</th>
+      <th style="text-align:right">Var. Real (REM 22,0%)</th>
     </tr></thead>
     <tbody>${secRows}</tbody>
   </table>
@@ -2473,7 +2473,7 @@ function renderMetas() {
   const tbEl  = document.getElementById('tbody-metas');
   if (!kpiEl || !tbEl) return;
 
-  const rem = 0.303; // REM 30,3%
+  const rem = 0.22; // REM 22,0%
 
   // KPIs destacados de rendimiento
   kpiEl.innerHTML = `
@@ -2481,25 +2481,25 @@ function renderMetas() {
       <div class="kpi-label">Higiene Urbana (CEAMSE)</div>
       <div class="kpi-value">$401.631 / tn</div>
       <div class="kpi-sub">132.000 tn programadas · $53.015 M totales</div>
-      <div class="kpi-delta warn">+26.0% vs $318.692 en 2026 (-3.3% real)</div>
+      <div class="kpi-delta warn">+26.0% vs $318.692 en 2026 (+3.3% real)</div>
     </div>
     <div class="kpi orange">
       <div class="kpi-label">Bacheo y Repavimentación</div>
       <div class="kpi-value">$504.754 / m²</div>
       <div class="kpi-sub">16.000 m² a intervenir · $8.076 M totales</div>
-      <div class="kpi-delta down">-0.8% nominal vs 2026 (-23.9% real)</div>
+      <div class="kpi-delta down">-0.8% nominal vs 2026 (-18.7% real)</div>
     </div>
     <div class="kpi blue">
       <div class="kpi-label">Video Vigilancia (Cámaras)</div>
       <div class="kpi-value">$2.004.593 / cám</div>
       <div class="kpi-sub">1.524 cámaras en mantenimiento · $3.055 M</div>
-      <div class="kpi-delta warn">+16.9% vs $1.714.823 en 2026 (-10.3% real)</div>
+      <div class="kpi-delta warn">+16.9% vs $1.714.823 en 2026 (-4.2% real)</div>
     </div>
     <div class="kpi green">
       <div class="kpi-label">Consultas Médicas (APS)</div>
       <div class="kpi-value">$60.855 / cons.</div>
       <div class="kpi-sub">130.000 consultas (+30.000 vs 2026) · $7.911 M</div>
-      <div class="kpi-delta up">+3.2% vs $58.955 en 2026 (-20.8% real)</div>
+      <div class="kpi-delta up">+3.2% vs $58.955 en 2026 (-15.4% real)</div>
     </div>
   `;
 
