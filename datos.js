@@ -1036,7 +1036,7 @@ const DATA = {
   2027: {
     status: 'confirmed',
     fuente: 'RAFAM · Presupuesto de Gastos y Cálculo de Recursos 2027 (Aprobado/Original 02/11/2026)',
-    ipc: 0.30,
+    ipc: 0.22,
 
     resumen: {
       ejecutado:     236336.49,
