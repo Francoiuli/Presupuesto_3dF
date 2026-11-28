@@ -1013,7 +1013,7 @@ footer a:hover { color: rgba(94,234,212,.85) }
         <span class="calc-label" style="width:auto">Inflación del período (%)</span>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap" id="inf-presets">
           <button class="inf-pill on" onclick="setInf(24.8,this)">Pauta 2026→2027 · 24,8%</button>
-          <button class="inf-pill" onclick="setInf(30.3,this)">REM proyectado · 30,3%</button>
+          <button class="inf-pill" onclick="setInf(22,this)">REM 2027 · 22,0%</button>
           <button class="inf-pill" onclick="setInf(31.5,this)">2025 cerrado · 31,5%</button>
           <button class="inf-pill" onclick="setInf(117.8,this)">2024 cerrado · 117,8%</button>
           <button class="inf-pill" onclick="setInf(0,this)">Manual</button>
@@ -1060,11 +1060,11 @@ footer a:hover { color: rgba(94,234,212,.85) }
     <div style="font-size:12.5px;color:var(--ink2);line-height:1.8;display:flex;flex-direction:column;gap:.75rem">
       <div style="border-left:3px solid var(--red);padding:.6rem .875rem;background:var(--red-l);border-radius:0 var(--r) var(--r) 0">
         <strong style="color:var(--red)">Tarifazo residencial: Servicios Generales (+45,7%) vs. TISH (+3,3%)</strong><br>
-        La Tasa de Servicios Generales salta de $37.229 M a $54.236 M (+45,7%), muy por encima del REM (30,3%) y de la pauta global (24,8%). En contraste, la Tasa de Seguridad e Higiene comercial/industrial solo sube de $40.659 M a $42.020 M (+3,3%), implicando un fuerte ajuste real sobre los vecinos residenciales.
+        La Tasa de Servicios Generales salta de $37.229 M a $54.236 M (+45,7%), muy por encima del REM 2027 (22,0%) y de la pauta global (24,8%). En contraste, la Tasa de Seguridad e Higiene comercial/industrial solo sube de $40.659 M a $42.020 M (+3,3%), implicando un fuerte ajuste real sobre los vecinos residenciales.
       </div>
       <div style="border-left:3px solid var(--orange);padding:.6rem .875rem;background:var(--orange-l);border-radius:0 var(--r) var(--r) 0">
         <strong style="color:var(--orange)">Concentración de la Obra Pública: Centro Cívico Caseros ($11.330 M)</strong><br>
-        De los $41.868 M destinados a Obras Públicas, el 27% ($11.330 M) se concentra en una sola obra (Centro Cívico Caseros). Por el contrario, el programa de Bacheo y Repavimentación queda congelado en $8.076 M (-0,8% nominal vs 2026), sufriendo un ajuste real del -23,9% frente al REM (30,3%).
+        De los $41.868 M destinados a Obras Públicas, el 27% ($11.330 M) se concentra en una sola obra (Centro Cívico Caseros). Por el contrario, el programa de Bacheo y Repavimentación queda congelado en $8.076 M (-0,8% nominal vs 2026), sufriendo un ajuste real del -18,7% frente al REM 2027 (22,0%).
       </div>
       <div style="border-left:3px solid var(--violet);padding:.6rem .875rem;background:var(--violet-l);border-radius:0 var(--r) var(--r) 0">
         <strong style="color:var(--violet)">Publicidad y Prensa: Salto del +90,2% en Secretaría General</strong><br>
@@ -1100,7 +1100,7 @@ footer a:hover { color: rgba(94,234,212,.85) }
             <th class="yr-cmp" style="text-align:right">Costo unitario 2026</th>
             <th class="yr-col" style="text-align:right">Costo unitario 2027</th>
             <th style="text-align:right">Var. nominal</th>
-            <th style="text-align:right">Var. real (REM 30%)</th>
+            <th style="text-align:right">Var. real (REM 22%)</th>
           </tr>
         </thead>
         <tbody id="tbody-metas"></tbody>
@@ -1174,7 +1174,7 @@ footer a:hover { color: rgba(94,234,212,.85) }
       <div>
         <p style="margin-bottom:.5rem"><strong>Datos 2024 y 2025</strong> — Provienen de la rendición de cuentas RAFAM firmada. Son datos definitivos y auditables.</p>
         <p style="margin-bottom:.5rem"><strong>Datos 2026</strong> — Presupuesto Oficial Aprobado ($189.429,89 M), según Ordenanza de Presupuesto 2026 y Anexos 1 al 9 RAFAM (Recursos por rubro, procedencia y carácter económico; Gastos por objeto, jurisdicción y programa).</p>
-        <p><strong>IPC utilizado</strong> — 2024: 117,8% · 2025: 31,5% · 2026: 30% (estimación REM). La variación real se calcula como: ((1 + var. nominal) / (1 + IPC) − 1) × 100.</p>
+        <p><strong>IPC utilizado</strong> — 2024: 117,8% · 2025: 31,5% · 2026: 30% (REM) · 2027: 22% (REM BCRA). La variación real se calcula como: ((1 + var. nominal) / (1 + IPC) − 1) × 100.</p>
       </div>
       <div>
         <p style="margin-bottom:.5rem"><strong>Recursos vs. gastos</strong> — En recursos se usa el dato percibido (dinero que entró a caja). En gastos se usa el devengado (gasto comprometido).</p>
@@ -1413,7 +1413,7 @@ function renderPersonal() {
   const pc  = cmpYear !== 'none' ? DATA[parseInt(cmpYear)]?.personal : null;
   const cmpInfo = typeof getComparisonIPC === 'function'
     ? getComparisonIPC(activeYear, cmpYear)
-    : { ipc: d?.ipc || 0.30, fuente: activeYear === 2027 ? 'REM 30%' : 'INDEC 31,5%' };
+    : { ipc: d?.ipc || 0.22, fuente: activeYear === 2027 ? 'REM 22%' : (activeYear === 2026 ? 'REM 30%' : 'INDEC 31,5%') };
   const ipc = cmpInfo.ipc;
   const showCmp = !!pc;
   document.getElementById('pers-titulo').textContent = `Planta y gasto en personal · ${activeYear}${showCmp ? ' vs ' + cmpYear : ''}`;
